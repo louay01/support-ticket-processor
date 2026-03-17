@@ -1,0 +1,111 @@
+# Support Ticket Routing Configuration
+# ─────────────────────────────────────────────────────────────────────────────
+# Rules are evaluated in descending priority order. First match wins.
+# A rule without 'severity' matches ANY severity for that category.
+#
+# BEFORE USE: Replace team/queue values with your real identifiers
+# (Zendesk queue IDs, Jira project keys, Slack channels, PagerDuty services, etc.)
+# ─────────────────────────────────────────────────────────────────────────────
+
+version: "1.0"
+
+fallback:
+  team: "general-support"
+  queue: "default"
+
+rules:
+  # ── CRITICAL (all categories → on-call) ────────────────────────────────────
+  - category: billing
+    severity: critical
+    team: "billing-oncall"
+    queue: "p0-immediate"
+    priority: 100
+
+  - category: technical
+    severity: critical
+    team: "engineering-oncall"
+    queue: "p0-immediate"
+    priority: 100
+
+  - category: account
+    severity: critical
+    team: "security-team"
+    queue: "p0-immediate"
+    priority: 100
+
+  - category: general
+    severity: critical
+    team: "general-support"
+    queue: "p0-immediate"
+    priority: 100
+
+  # ── HIGH ───────────────────────────────────────────────────────────────────
+  - category: billing
+    severity: high
+    team: "billing-team"
+    queue: "p1-urgent"
+    priority: 80
+
+  - category: technical
+    severity: high
+    team: "engineering-tier2"
+    queue: "p1-urgent"
+    priority: 80
+
+  - category: account
+    severity: high
+    team: "account-management"
+    queue: "p1-urgent"
+    priority: 80
+
+  - category: general
+    severity: high
+    team: "general-support"
+    queue: "p1-urgent"
+    priority: 80
+
+  # ── MEDIUM ─────────────────────────────────────────────────────────────────
+  - category: billing
+    severity: medium
+    team: "billing-team"
+    queue: "p2-standard"
+    priority: 60
+
+  - category: technical
+    severity: medium
+    team: "engineering-tier1"
+    queue: "p2-standard"
+    priority: 60
+
+  - category: account
+    severity: medium
+    team: "account-management"
+    queue: "p2-standard"
+    priority: 60
+
+  - category: general
+    severity: medium
+    team: "general-support"
+    queue: "p2-standard"
+    priority: 60
+
+  # ── LOW / CATCH-ALL BY CATEGORY ────────────────────────────────────────────
+  - category: billing
+    team: "billing-team"
+    queue: "p3-low"
+    priority: 20
+
+  - category: technical
+    team: "engineering-tier1"
+    queue: "p3-low"
+    priority: 20
+
+  - category: account
+    team: "account-management"
+    queue: "p3-low"
+    priority: 20
+
+  - category: general
+    team: "general-support"
+    queue: "p3-low"
+    priority: 20
